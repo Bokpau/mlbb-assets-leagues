@@ -31,13 +31,19 @@ placeholder rather than an error.
 
 ```
 img.team(code)   -> teamlogo/<code lowercased, spaces->_, other chars stripped>.png
-img.player(name) -> playerimage/<roster name exactly>_FRONT.png
 ```
 
-`<roster name>` is `players.player_name` / `intl_players.player_name` for that
-tournament — the roster spelling, not a display name and not an uppercase
-variant. Names containing a space or a dot are fine (`AMY H4CK_FRONT.png`,
-`7DICE._FRONT.png`); the code URL-encodes them.
+**Player photos are different since 2026-12-16: the site never builds their address
+from a name.** Each address is saved in `player_era_photo` for one player ID and one
+season. One folder per season, and a new season never overwrites an old file:
+
+```
+playerimage/mpl-ph/s18/   playerimage/mpl-ph/s17/   playerimage/mslth/s2/
+playerimage/mct-sea/      playerimage/m8/
+```
+
+The flat `playerimage/*.png` files stay: the broadcast tracker still reads them.
+Steps for a new event: `mpl-ph-s17-backend/docs/PLAYER-PHOTOS-NEW-EVENT.md`.
 
 ## Format
 
